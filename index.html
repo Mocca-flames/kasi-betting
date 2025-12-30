@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sports Betting Demo</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <h1>⚽ Kasi-Betting</h1>
+      <p>South African Premier Soccer League</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <div id="matches-container">
+        <!-- Matches will be rendered here by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Bet Slip Panel (Fixed at Bottom) -->
+    <div class="betslip-panel">
+      <div class="betslip-toggle">🎫 Bet Slip ▼</div>
+      <div class="betslip-content">
+        <div class="betslip-header">Bet Slip</div>
+        <div id="betslip-selections">
+          <div class="betslip-empty">Select odds to add bets</div>
+        </div>
+        <div id="betslip-controls" style="display: none">
+          <div class="stake-container">
+            <input
+              type="number"
+              id="stake-input"
+              class="stake-input"
+              placeholder="Enter stake (R)"
+              min="5"
+              step="5"
+            />
+          </div>
+          <div class="return-display">
+            <span class="return-label">Potential Return:</span>
+            <span class="return-value" id="potential-return">R0.00</span>
+          </div>
+          <button class="place-bet-btn" id="place-bet-btn">Place Bet</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Message Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="success-message" id="success-message">
+      <div class="success-icon">✅</div>
+      <div class="success-text">Bet Placed Successfully!</div>
+      <div class="success-details" id="success-details">
+        Good luck with your bets!
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
