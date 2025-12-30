@@ -6,19 +6,19 @@
 const teams = [
   {
     name: "TFC MASTERS",
-    logo: "assets/img/tfc_masters.png",
+    logo: null, // Logo is missing, will use placeholder
   },
   {
     name: "INVITATION XI",
-    logo: "assets/img/invitation_xi.png",
+    logo: null, // Logo is missing, will use placeholder
   },
   {
     name: "SOSHA MASTERS",
-    logo: "assets/img/sosha_masters.png",
+    logo: null, // Logo is missing, will use placeholder
   },
   {
     name: "SELE SELE.MAS",
-    logo: "assets/img/sele_sele_mas.png",
+    logo: null, // Logo is missing, will use placeholder
   },
   {
     name: "KGOSITLILE FC",
@@ -73,6 +73,57 @@ let betSlip = [];
 let selectedButtons = new Set();
 
 // ========================================
+// HELPER FUNCTIONS
+// ========================================
+
+/**
+ * Simple hash function to generate a unique HSL color based on a string.
+ * @param {string} str - The input string (team name).
+ * @returns {string} - A CSS HSL color string.
+ */
+function stringToHslColor(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+
+    // Use a fixed saturation and lightness for a premium look
+    const h = hash % 360;
+    const s = 60; // 60% saturation
+    const l = 40; // 40% lightness
+    return `hsl(${h}, ${s}%, ${l}%)`;
+}
+
+/**
+ * Generates the HTML for the team logo or a premium placeholder.
+ * @param {object} team - The team object.
+ * @returns {string} - The HTML string for the logo or placeholder.
+ */
+function getTeamLogoHtml(team) {
+    if (team.logo) {
+        return `<img src="${team.logo}" alt="${team.name}" class="team-logo">`;
+    }
+
+    // Generate initials
+    const initials = team.name
+        .split(/\s|\./) // Split by space or dot
+        .filter(word => word.length > 0)
+        .map(word => word[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2); // Take max 2 initials
+
+    // Generate dynamic gradient color
+    const color = stringToHslColor(team.name);
+
+    return `
+        <div class="team-logo team-placeholder" style="--placeholder-color: ${color};">
+            ${initials}
+        </div>
+    `;
+}
+
+// ========================================
 // RENDER MATCHES
 // ========================================
 function renderMatches() {
@@ -85,16 +136,12 @@ function renderMatches() {
     matchCard.innerHTML = `
                     <div class="match-teams">
                         <div class="team">
-                            <img src="${match.home.logo}" alt="${
-      match.home.name
-    }" class="team-logo">
+                            ${getTeamLogoHtml(match.home)}
                             <div class="team-name">${match.home.name}</div>
                         </div>
                         <div class="vs">VS</div>
                         <div class="team">
-                            <img src="${match.away.logo}" alt="${
-      match.away.name
-    }" class="team-logo">
+                            ${getTeamLogoHtml(match.away)}
                             <div class="team-name">${match.away.name}</div>
                         </div>
                     </div>

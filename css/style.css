@@ -95,6 +95,33 @@ body {
   object-fit: cover;
 }
 
+/* Premium Placeholder Styles */
+.team-placeholder {
+  /* Inherit size and shape from .team-logo */
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Dynamic Gradient Background */
+  background: linear-gradient(
+    135deg,
+    var(--placeholder-color),
+    color-mix(in srgb, var(--placeholder-color) 80%, var(--dark))
+  );
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+  /* Subtle inner shadow for depth */
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
 .team-name {
   font-size: 14px;
   font-weight: 600;
@@ -407,50 +434,61 @@ body {
   }
 
   .match-teams {
-    flex-direction: column;
-    gap: 15px;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 5px;
   }
 
   .team {
-    flex-direction: row;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: 5px;
   }
 
   .team-logo {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 0;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 4px;
+  }
+
+  .team-placeholder {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 4px;
+    font-size: 18px;
   }
 
   .team-name {
-    font-size: 12px;
-    text-align: left;
+    font-size: 11px;
+    text-align: center;
     margin: 0;
+    line-height: 1.2;
   }
 
   .vs {
-    margin: 0;
-    font-size: 16px;
+    margin: 0 5px;
+    font-size: 14px;
   }
 
   .odds-container {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
   }
 
   .odds-button {
-    min-height: 50px;
-    padding: 10px 6px;
+    min-height: 44px;
+    padding: 6px 2px;
+    border-radius: 8px;
   }
 
   .odds-label {
-    font-size: 11px;
+    font-size: 10px;
+    margin-bottom: 2px;
   }
 
   .odds-value {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .betslip-panel {
